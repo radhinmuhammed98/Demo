@@ -1,0 +1,227 @@
+/* ──────────────────────────────────────────────────────
+   Craft Sherinz — BRUTAL CUTE GIFT BRAND
+   Design System v3 · 3D Animated · Champagne Metallic
+────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+
+/* ── DESIGN TOKENS ── */
+:root {
+  /* Core brand */
+  --ivory:          #FAF6F0;
+  --ivory-warm:     #F4EDE3;
+  --ivory-deep:     #EDE0CC;
+  --cream:          #FFF9F2;
+
+  /* Glossy candy red — main accent */
+  --red:            #C8213A;
+  --red-hover:      #A8102E;
+  --red-light:      #F03050;
+  --red-soft:       #F9D0D8;
+  --red-pale:       #FDE8EC;
+
+  /* Blush */
+  --blush:          #F2C4CE;
+  --blush-soft:     #FBE9ED;
+  --blush-deep:     #D9899A;
+
+  /* Champagne metallic — replaces yellow gold */
+  --champ:          #D8B76A;
+  --champ-light:    #FFF1C7;
+  --champ-muted:    #B88A3A;
+  --bronze:         #6E4C1E;
+
+  /* Chocolate browns — text + borders */
+  --choco:          #2A1005;
+  --choco-mid:      #5C2A0E;
+  --choco-warm:     #8B4520;
+  --choco-light:    #C07040;
+
+  /* WhatsApp */
+  --wa-green:       #25D366;
+  --wa-dark:        #075E54;
+
+  /* Text */
+  --text-dark:      #1C0A02;
+  --text-mid:       #4A1E0A;
+  --text-soft:      #7A4025;
+  --text-muted:     #B07050;
+
+  /* Brutal shadow color */
+  --brutal-shadow:  #1C0A02;
+}
+
+/* ── BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--ivory);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Very subtle linen grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+}
+
+/* ── SELECTION ── */
+::selection { background: var(--red-soft); color: var(--red-hover); }
+:focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ivory-warm); }
+::-webkit-scrollbar-thumb { background: var(--blush-deep); border-radius: 6px; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ══════════════════════════════════════════════════════
+   BRUTAL UTILITY CLASSES
+══════════════════════════════════════════════════════ */
+
+/* Brutal offset shadow — physical object feel */
+.brutal-shadow {
+  box-shadow: 3px 3px 0 0 var(--brutal-shadow);
+}
+.brutal-shadow-md {
+  box-shadow: 4px 4px 0 0 var(--brutal-shadow);
+}
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0 0 var(--brutal-shadow);
+}
+.brutal-shadow-red {
+  box-shadow: 4px 4px 0 0 var(--red-hover);
+}
+.brutal-shadow-wa {
+  box-shadow: 4px 4px 0 0 var(--wa-dark);
+}
+
+/* Brutal border */
+.brutal-border {
+  border: 2px solid var(--brutal-shadow);
+}
+.brutal-border-thick {
+  border: 2.5px solid var(--brutal-shadow);
+}
+
+/* Sticker badge */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  background: var(--red);
+  color: white;
+  border: 2px solid var(--brutal-shadow);
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--brutal-shadow);
+}
+.sticker-cream {
+  background: var(--cream);
+  color: var(--text-dark);
+}
+.sticker-champ {
+  background: var(--champ);
+  color: var(--choco);
+}
+.sticker-choco {
+  background: var(--choco);
+  color: var(--cream);
+}
+
+/* Angled sticker (rotated badge) */
+.sticker-angled {
+  transform: rotate(-2.5deg);
+  display: inline-block;
+}
+.sticker-angled-pos {
+  transform: rotate(2deg);
+  display: inline-block;
+}
+
+/* ══════════════════════════════════════════════════════
+   3D / PERSPECTIVE UTILITIES
+══════════════════════════════════════════════════════ */
+.perspective-800 { perspective: 800px; }
+.perspective-1200 { perspective: 1200px; }
+.transform-3d { transform-style: preserve-3d; }
+
+/* Glossy surface highlight */
+.glossy::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, transparent 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════════ */
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotateZ(0deg); }
+  30%       { transform: translateY(-14px) rotateZ(3deg); }
+  70%       { transform: translateY(7px) rotateZ(-2deg); }
+}
+@keyframes float3d-slow {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+  40%       { transform: translateY(-10px) rotateX(5deg) rotateY(8deg); }
+  80%       { transform: translateY(5px) rotateX(-3deg) rotateY(-5deg); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes wa-ring {
+  0%   { transform: scale(1); opacity: 0.75; }
+  60%  { transform: scale(1.32); opacity: 0; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+@keyframes pip-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.6); box-shadow: 0 0 0 6px rgba(200,33,58,0.18); }
+}
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.5) rotate(-8deg); }
+  70%  { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes sticker-pop {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  65%  { opacity: 1; transform: scale(1.06) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--sticker-rotate, 0deg)); }
+}
+@keyframes chevron-bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 1; }
+  50%       { transform: rotate(45deg) translateY(8px); opacity: 0.3; }
+}
+@keyframes ribbon-wave {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  50%       { transform: scaleX(1.03) skewY(1deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float    { animation: float3d 6s ease-in-out infinite; }
+.animate-float-slow { animation: float3d-slow 9s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+.animate-wa-ring  { animation: wa-ring 2.6s ease-out infinite; }
+.animate-pip      { animation: pip-pulse 1.8s ease-in-out infinite; }
+.animate-chevron  { animation: chevron-bounce 1.6s ease-in-out infinite; }
+.animate-ribbon   { animation: ribbon-wave 4s ease-in-out infinite; }
+
+/* ── FONT HELPERS ── */
+.font-display  { font-family: 'Fraunces', serif; }
+.font-sans     { font-family: 'Plus Jakarta Sans', sans-serif; }
+.font-script   { font-family: 'Pinyon Script', cursive; }

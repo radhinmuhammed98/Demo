@@ -1,0 +1,6 @@
+/* App-level overrides and utility styles */
+
+/* Remove default React logo animation imports */
+#root {
+  min-height: 100dvh;
+}
